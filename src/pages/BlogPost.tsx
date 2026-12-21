@@ -45,6 +45,11 @@ export default function BlogPost() {
                 {section.heading && <h2 className="text-2xl font-semibold text-clay-900 mb-3">{section.heading}</h2>}
                 <div className="space-y-5">
                   {section.paragraphs.map((paragraph) => <p key={paragraph}>{linkify(paragraph)}</p>)}
+                  {section.code ? (
+                    <pre className="rounded-xl bg-clay-950 p-5 overflow-x-auto text-sm leading-relaxed">
+                      <code className="text-clay-100 font-mono">{section.code}</code>
+                    </pre>
+                  ) : null}
                 </div>
               </section>
             ))}

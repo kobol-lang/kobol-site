@@ -1,6 +1,7 @@
 export interface BlogSection {
   heading?: string
   paragraphs: string[]
+  code?: string
 }
 
 export interface BlogPost {
@@ -13,6 +14,187 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'kobol-capabilities',
+    title: 'The Kobol Capability Model: Small Modules for Real Business Work',
+    description:
+      'How Kobol Flow, Data, Observe, Rules, API, and Resilience keep business behavior readable while each module owns its adapter boundary.',
+    summary: 'Choose the capabilities an application needs without growing one monolithic runtime.',
+    datePublished: '2026-12-25',
+    sections: [
+      {
+        paragraphs: [
+          'A language compiler is not enough for production business software. Teams still need workflows, transactions, messaging, policies, APIs, failure controls, and observability.',
+          'Kobol keeps those concerns in focused modules. The core language stays small. Each capability publishes its own artifacts and owns its vendor integrations.',
+        ],
+      },
+      {
+        heading: 'Six modules, explicit boundaries',
+        paragraphs: [
+          'Flow owns state machines, jobs, batch, and durable workflows. Data owns database and messaging boundaries. Observe owns tracing and metrics. Rules owns policy evaluation. API owns security and OpenAPI. Resilience owns timeout, retry, circuit-breaker, and bulkhead behavior.',
+          'Kobol procedures express the business action. Java adapters remain available for vendor setup, infrastructure lifecycle, and framework details that do not belong in business prose.',
+        ],
+      },
+      {
+        heading: 'One real-world path',
+        paragraphs: [
+          'Consider an order service. It validates input, records the order and outbox message in one transaction, publishes an event, projects that event in a consumer, applies rules, and records traces. Each operation remains owned by the module that understands it.',
+          'That is why the public order-service example is useful: it proves composition, not only isolated module APIs.',
+        ],
+        code: `TRANSACTION USING transactions AS unit:
+  CALL operations.update USING unit, order-sql, order-id, total-cents
+  CALL outbox.append USING unit, outbox-message
+END-TRANSACTION`,
+      },
+      {
+        heading: 'Choose only what the application needs',
+        paragraphs: [
+          'A small batch job can use Flow and Data without API or Observe. An HTTP service can add API and Resilience. A regulated workflow can add Rules and Observe. The application owns the composition.',
+          'Stable artifacts are published independently, which keeps release and dependency boundaries visible.',
+        ],
+      },
+      {
+        heading: 'Continue with focused guides',
+        paragraphs: [
+          'Flow guide: https://kobol-lang.org/blog/kobol-flow-business-workflows',
+          'Data guide: https://kobol-lang.org/blog/kobol-data-transactions-and-messaging',
+          'Capability page: https://kobol-lang.org/capabilities',
+          'Source example: https://github.com/kobol-lang/kobol-capability-examples',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kobol-flow-business-workflows',
+    title: 'Kobol Flow: Business Workflows Without Hidden Control',
+    description:
+      'Use Kobol Flow for state machines, jobs, batch work, and durable events with explicit transitions and runtime boundaries.',
+    summary: 'Model long-lived business movement with states, events, jobs, and durable waits.',
+    datePublished: '2026-12-26',
+    sections: [
+      {
+        paragraphs: [
+          'Business workflows fail when the code and the business process drift apart. A flow diagram may say that an order moves from new to paid to shipped, while the implementation hides those transitions across unrelated services.',
+          'Kobol Flow keeps the state and event model near the procedure that drives it. The workflow remains explicit, typed, and testable.',
+        ],
+      },
+      {
+        heading: 'A small order flow',
+        paragraphs: [
+          'This is the proven tutorial shape. The flow declares its initial, intermediate, and final states. Events name the allowed transitions.',
+        ],
+        code: `DEFINE FLOW "Order":
+  INITIAL STATE "New"
+  STATE "Paid"
+  FINAL STATE "Done"
+  ON "Pay" FROM "New" TO "Paid"
+  ON "Ship" FROM "Paid" TO "Done"
+END-FLOW`,
+      },
+      {
+        heading: 'Drive the transition explicitly',
+        paragraphs: [
+          'The caller starts the flow, sends named events, and observes the result. No ambient workflow state decides what happens next.',
+        ],
+        code: `PROCEDURE Main:
+  START FLOW "Order" USING runtime GIVING runtime
+  SEND EVENT "Pay" TO runtime GIVING accepted
+  SEND EVENT "Ship" TO runtime GIVING accepted
+  CALL runtime.currentState GIVING state
+  DISPLAY state
+END-PROCEDURE`,
+      },
+      {
+        heading: 'Where Flow helps',
+        paragraphs: [
+          'Use Flow for order fulfillment, payment approval, customer onboarding, claims, reconciliation, background jobs, and long-running business waits. It is most useful when progress has named states and events.',
+          'Do not use a workflow engine for a simple sequential procedure. Keep ordinary control flow ordinary.',
+        ],
+      },
+      {
+        heading: 'Jobs and durable waits',
+        paragraphs: [
+          'Flow also exposes explicit jobs, schedules, batch work, and durable workflows. A durable step can pause at an event instead of encoding polling and timeout state into application code.',
+        ],
+        code: `DEFINE DURABLE WORKFLOW "Order Fulfillment" VERSION "1":
+  INITIAL STEP "Await Packed"
+  STEP "Await Packed":
+    WAIT FOR EVENT "Packed"
+END-WORKFLOW`,
+      },
+      {
+        heading: 'Developer workflow',
+        paragraphs: [
+          'Use the local flow runtime for deterministic unit tests. Add durable infrastructure only when the workflow must survive process restart. Test each invalid event as deliberately as each valid transition.',
+          'Maven: org.kobol-lang.flow:kobol-flow-core:0.1.6',
+          'Source: https://github.com/kobol-lang/kobol-flow',
+          'Example: https://github.com/kobol-lang/kobol-tutorial/tree/main/java-21/flow',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kobol-data-transactions-and-messaging',
+    title: 'Kobol Data: Transactions, Messaging, and the Outbox Boundary',
+    description:
+      'Use Kobol Data for explicit JDBC transactions, messaging, and reliable outbox patterns without hidden transaction state.',
+    summary: 'Keep database work and event publication inside one visible transaction boundary.',
+    datePublished: '2026-12-27',
+    sections: [
+      {
+        paragraphs: [
+          'Database writes and outbound events often fail for different reasons. A transaction can commit the row and lose the event, or publish the event and roll back the row. Business code needs one visible boundary for those effects.',
+          'Kobol Data uses explicit transaction owners. The procedure names the transaction runtime and writes both the business record and the outbox record inside the same scope.',
+        ],
+      },
+      {
+        heading: 'One transaction, two durable writes',
+        paragraphs: [
+          'This shape comes from the public order-service example. It inserts the order and appends the event through one transaction object.',
+        ],
+        code: `EXPORT PROCEDURE PersistOrder USING transactions : TransactionRuntime, operations : JdbcOperations, outbox : OutboxStore, order-id : UUID, total-cents : INTEGER, outbox-message : OutboxMessage:
+  TRANSACTION USING transactions AS unit:
+    CALL operations.update USING unit, "INSERT INTO orders (id, total_cents) VALUES (?, ?)", order-id, total-cents
+    CALL outbox.append USING unit, outbox-message
+  END-TRANSACTION
+END-PROCEDURE`,
+      },
+      {
+        heading: 'Why the outbox boundary matters',
+        paragraphs: [
+          'Publishing inside the same business transaction can call a broker before the database commit is known. The outbox makes that boundary durable: commit the event record with the order, then relay it after commit.',
+          'Consumers can then enforce idempotency through an inbox or processed-event record.',
+        ],
+      },
+      {
+        heading: 'Messaging stays explicit',
+        paragraphs: [
+          'Publishing is a named action with a concrete publisher. Consuming uses the consumer and the received message. Retry, rejection, and acknowledgement remain visible to code review.',
+        ],
+        code: `PROCEDURE ConsumePayment USING consumer : MessageConsumer:
+  CONSUME USING consumer AS message:
+    -- Validate and apply the event here.
+  END-CONSUME
+END-PROCEDURE`,
+      },
+      {
+        heading: 'Where Data helps',
+        paragraphs: [
+          'Use Data for explicit JDBC transactions, connection pools, JPA or Hibernate adapters, messaging, RabbitMQ, Kafka, outbox delivery, and inbox processing.',
+          'Choose JDBC for a narrow transaction boundary. Choose JPA or Hibernate when aggregate mapping is the real need. Keep one owner for each transaction.',
+        ],
+      },
+      {
+        heading: 'Developer workflow',
+        paragraphs: [
+          'Run tests against real PostgreSQL, RabbitMQ, and Kafka containers. Verify rollback, replay, idempotency, and timeout behavior. A green unit test without the real adapter boundary is not release evidence.',
+          'Maven: org.kobol-lang.data:kobol-data-core:0.1.6',
+          'Source: https://github.com/kobol-lang/kobol-data',
+          'Order example: https://github.com/kobol-lang/kobol-capability-examples',
+        ],
+      },
+    ],
+  },
   {
     slug: 'the-kobol-project',
     title: 'The Kobol Project',
