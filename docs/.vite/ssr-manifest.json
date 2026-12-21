@@ -1,0 +1,49 @@
+{
+  "\u0000rolldown/runtime.js": [],
+  "\u0000vite/modulepreload-polyfill.js": [],
+  "\u0000vite/preload-helper.js": [],
+  "index.html": [],
+  "node_modules/@remix-run/router/dist/router.js": [],
+  "node_modules/invariant/browser.js": [],
+  "node_modules/prop-types/factoryWithThrowingShims.js": [],
+  "node_modules/prop-types/index.js": [],
+  "node_modules/prop-types/lib/ReactPropTypesSecret.js": [],
+  "node_modules/react-dom/cjs/react-dom-client.production.js": [
+    "/assets/client-oxSg9Xld.js"
+  ],
+  "node_modules/react-dom/cjs/react-dom.production.js": [],
+  "node_modules/react-dom/client.js": [
+    "/assets/client-oxSg9Xld.js"
+  ],
+  "node_modules/react-dom/index.js": [],
+  "node_modules/react-fast-compare/index.js": [],
+  "node_modules/react-router-dom/dist/index.js": [],
+  "node_modules/react-router/dist/index.js": [],
+  "node_modules/react/cjs/react-jsx-runtime.production.js": [],
+  "node_modules/react/cjs/react.production.js": [],
+  "node_modules/react/index.js": [],
+  "node_modules/react/jsx-runtime.js": [],
+  "node_modules/scheduler/cjs/scheduler.production.js": [
+    "/assets/client-oxSg9Xld.js"
+  ],
+  "node_modules/scheduler/index.js": [
+    "/assets/client-oxSg9Xld.js"
+  ],
+  "node_modules/shallowequal/index.js": [],
+  "node_modules/vite-react-ssg/dist/index.mjs": [],
+  "node_modules/vite-react-ssg/dist/shared/vite-react-ssg.BhGKpaqQ.mjs": [],
+  "node_modules/vite-react-ssg/dist/shared/vite-react-ssg.C1RTs5UA.mjs": [],
+  "node_modules/vite-react-ssg/dist/shared/vite-react-ssg.CoMLbIiW.mjs": [],
+  "node_modules/vite-react-ssg/node_modules/react-helmet-async/lib/index.module.js": [],
+  "src/App.tsx": [],
+  "src/components/JsonLd.tsx": [],
+  "src/components/Seo.tsx": [],
+  "src/components/SiteShell.tsx": [],
+  "src/data/blogPosts.ts": [],
+  "src/index.css": [],
+  "src/main.tsx": [],
+  "src/pages/Blog.tsx": [],
+  "src/pages/BlogPost.tsx": [],
+  "src/pages/Capabilities.tsx": [],
+  "src/routes.tsx": []
+}

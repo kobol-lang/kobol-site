@@ -1,7 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Seo } from './components/Seo'
+import { JsonLd } from './components/JsonLd'
 
 const vscodeMarketplaceUrl =
   "https://marketplace.visualstudio.com/items?itemName=kobol-lang.kobol-language-support"
+const openVsxUrl =
+  "https://open-vsx.org/extension/kobol-lang/kobol-language-support"
 
 function VSCodeIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
@@ -128,7 +133,8 @@ function Navbar() {
           <div className="hidden sm:flex items-center gap-6">
             <a href="#why" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Why</a>
             <a href="#principles" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Principles</a>
-            <a href="#blog" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Blog</a>
+            <Link to="/blog" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Blog</Link>
+            <Link to="/capabilities" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Capabilities</Link>
             <a href="#install" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Install</a>
             <a href="#syntax" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Syntax</a>
             <a href="#features" className="text-clay-700 hover:text-clay-500 transition-colors text-sm font-medium">Features</a>
@@ -197,18 +203,18 @@ function Hero() {
             Learn More
           </a>
         </div>
-        <div className="mt-12 grid grid-cols-3 gap-8 max-w-md mx-auto">
+        <div className="mt-12 grid grid-cols-3 gap-8 max-w-lg mx-auto">
           <div>
-            <div className="text-2xl font-bold text-clay-600">365+</div>
-            <div className="text-sm text-clay-400">Tests Passing</div>
+            <div className="text-2xl font-bold text-clay-600">8 / 17 / 21</div>
+            <div className="text-sm text-clay-400">Java targets</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-clay-600">14</div>
-            <div className="text-sm text-clay-400">Phases Done</div>
+            <div className="text-2xl font-bold text-clay-600">Maven</div>
+            <div className="text-sm text-clay-400">Stable artifacts</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-clay-600">JVM</div>
-            <div className="text-sm text-clay-400">Bytecode Native</div>
+            <div className="text-2xl font-bold text-clay-600">VS Code</div>
+            <div className="text-sm text-clay-400">One shared extension</div>
           </div>
         </div>
       </div>
@@ -297,6 +303,12 @@ function BlogSection() {
       <div className="max-w-3xl mx-auto">
         <div className="text-sm font-medium text-clay-500 uppercase tracking-wide mb-3">From the blog</div>
         <SectionTitle>The Kobol Project</SectionTitle>
+        <Link
+          to="/blog/the-kobol-project"
+          className="inline-flex items-center text-sm font-medium text-clay-600 hover:text-clay-500 mb-6"
+        >
+          Read this and the latest release posts in the Kobol blog
+        </Link>
         <div className="flex items-center gap-3 text-sm text-clay-500 mb-10">
           <span>The Kobol Project</span>
           <span aria-hidden="true">·</span>
@@ -447,6 +459,30 @@ function FeaturesSection() {
   )
 }
 
+function CapabilityPreviewSection() {
+  return (
+    <section className="py-20 sm:py-28 px-4">
+      <div className="max-w-4xl mx-auto">
+        <SectionTitle>Production capabilities</SectionTitle>
+        <p className="text-lg text-clay-600 mb-8">
+          Stable modules cover flows, data, messaging, APIs, rules, resilience, and observability.
+          Keep business behavior in Kobol while each capability owns its vendor adapters.
+        </p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          {['Flow', 'Data', 'Observe', 'Rules', 'API', 'Resilience'].map((name) => (
+            <div key={name} className="rounded-xl border border-clay-200 bg-warm-panel p-5 font-semibold text-clay-800">
+              {name}
+            </div>
+          ))}
+        </div>
+        <Link to="/capabilities" className="font-medium text-clay-700 hover:text-clay-500">
+          Explore capabilities
+        </Link>
+      </div>
+    </section>
+  )
+}
+
 function SpecsSection() {
   return (
     <section id="specs" className="py-20 sm:py-28 px-4 bg-clay-50/70">
@@ -542,65 +578,97 @@ function CommandBlock({ code }: { code: string }) {
   )
 }
 
-const installOptions = {
-  mac: {
-    label: "macOS",
-    note: "Install with Homebrew (native binary — no JVM needed to run):",
-    code: "brew tap kobol-lang/tap\nbrew install kobol",
-    ready: true,
-  },
-  linux: {
-    label: "Linux",
-    note: "Install with Homebrew (native binary — no JVM needed to run):",
-    code: "brew tap kobol-lang/tap\nbrew install kobol",
-    ready: true,
-  },
-  windows: {
-    label: "Windows",
-    note: "The winget package is coming soon. Until then, build from source (requires JDK 21+):",
-    code: "winget install kobol-lang.kobol   # coming soon",
-    ready: false,
-  },
-} as const
+type JavaTarget = "21" | "17" | "8"
+
+const releaseVersion = "0.1.6"
+
+function installCommand(os: OS, target: JavaTarget): { note: string; code: string } {
+  if (os === "windows") {
+    const name = target === "21" ? "kobol" : `kobol-${target}`
+    return {
+      note: `Install the Java ${target} target with Chocolatey:`,
+      code: `choco install ${name}`,
+    }
+  }
+
+  const brewName = target === "21" ? "kobol" : `kobol-${target}`
+  if (os === "mac" || os === "linux") {
+    return {
+      note: `Install the Java ${target} target with Homebrew:`,
+      code: `brew tap kobol-lang/tap\nbrew install ${brewName}`,
+    }
+  }
+
+  const artifact = target === "21"
+    ? `kobolc-${releaseVersion}.jar`
+    : `kobol-${target}-${releaseVersion}.zip`
+  const base = target === "21"
+    ? "https://github.com/kobol-lang/kobol/releases/download/v0.1.6"
+    : "https://github.com/kobol-lang/kobol-compact/releases/download/v0.1.6"
+  return {
+    note: `Download the Java ${target} release:`,
+    code: `curl -fsSL -O ${base}/${artifact}`,
+  }
+}
 
 function DownloadSection() {
-  const [os, setOs] = useState<OS>("unknown")
-  useEffect(() => setOs(detectOS()), [])
-
-  const primaryKey: keyof typeof installOptions =
-    os === "windows" ? "windows" : os === "linux" ? "linux" : "mac"
-  const primary = installOptions[primaryKey]
+  const [os] = useState<OS>(() => detectOS())
+  const [target, setTarget] = useState<JavaTarget>("21")
+  const selected = installCommand(os, target)
+  const labels: Record<OS, string> = {
+    mac: "macOS",
+    windows: "Windows",
+    linux: "Linux",
+    unknown: "Your platform",
+  }
+  const maven = target === "21"
+    ? 'implementation("org.kobol-lang:compiler:0.1.6")'
+    : 'implementation("org.kobol-lang.compact:compiler-' + target + ':0.1.6")'
 
   return (
     <section id="install" className="py-20 sm:py-28 px-4">
       <div className="max-w-4xl mx-auto">
         <SectionTitle>Install Kobol</SectionTitle>
         <p className="text-clay-600 text-lg mb-8">
-          {os === "unknown"
-            ? "Choose your platform below."
-            : `Detected ${primary.label} — here's the quickest way to get started.`}
+          Choose the Java floor already used by your environment.
         </p>
 
-        <div className="bg-warm-panel border border-clay-200 rounded-xl p-6 mb-6">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="font-semibold text-clay-800">{primary.label}</span>
-            {!primary.ready && (
-              <span className="text-xs px-2 py-0.5 rounded-full bg-clay-100 text-clay-600">
-                coming soon
-              </span>
-            )}
-          </div>
-          <p className="text-sm text-clay-600 mb-4">{primary.note}</p>
-          <CommandBlock code={primary.ready ? primary.code : installFromSource} />
+        <div className="flex flex-wrap gap-2 mb-6" aria-label="Java target">
+          {(["8", "17", "21"] as JavaTarget[]).map((value) => (
+            <button
+              key={value}
+              onClick={() => setTarget(value)}
+              className={
+                "px-4 py-2 rounded-lg text-sm font-medium " +
+                (target === value
+                  ? "bg-clay-500 text-white"
+                  : "bg-warm-panel border border-clay-200 text-clay-700")
+              }
+            >
+              Java {value}
+            </button>
+          ))}
         </div>
 
         <div className="bg-warm-panel border border-clay-200 rounded-xl p-6 mb-6">
-          <h3 className="font-semibold text-clay-800 mb-2">Build from source</h3>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-semibold text-clay-800">{labels[os]} · Java {target}</span>
+          </div>
+          <p className="text-sm text-clay-600 mb-4">{selected.note}</p>
+          <CommandBlock code={selected.code} />
+        </div>
+
+        <div className="bg-warm-panel border border-clay-200 rounded-xl p-6 mb-6">
+          <h3 className="font-semibold text-clay-800 mb-2">Docker and Maven</h3>
           <p className="text-sm text-clay-600 mb-4">
-            Works on any platform with JDK 21+. Builds the <code className="font-mono">kobol</code> CLI
-            and adds it to your PATH:
+            Use the same Java target in containers or embed the compiler in a JVM build.
           </p>
-          <CommandBlock code={installFromSource} />
+          <CommandBlock
+            code={
+              `docker pull ghcr.io/kobol-lang/${target === "21" ? "kobol" : `kobol-${target}`}:${releaseVersion}\n\n` +
+              maven
+            }
+          />
         </div>
 
         <div className="bg-warm-panel border border-clay-200 rounded-xl p-6">
@@ -618,7 +686,11 @@ function DownloadSection() {
             >
               Visual Studio Marketplace
             </a>
-            , or from the Quick Open bar (<code className="font-mono">Ctrl+P</code>):
+            {" "}or{" "}
+            <a href={openVsxUrl} target="_blank" rel="noopener noreferrer" className="text-clay-600 hover:text-clay-500 underline">
+              Open VSX
+            </a>
+            . Install it from the Quick Open bar:
           </p>
           <CommandBlock code="ext install kobol-lang.kobol-language-support" />
         </div>
@@ -626,9 +698,6 @@ function DownloadSection() {
     </section>
   )
 }
-
-const installFromSource =
-  "./gradlew :compiler:installLocal   # installs to ~/.kobol/bin\nkobol --version"
 
 function Footer() {
   return (
@@ -654,6 +723,20 @@ function Footer() {
 function App() {
   return (
     <div className="bg-warm-bg text-clay-800 min-h-screen">
+      <Seo
+        title="Kobol 0.1.6 for Java 8, 17, and 21"
+        description="Install Kobol 0.1.6 for Java 8, 17, or 21 with Homebrew, Chocolatey, Docker, Maven, GitHub Releases, and VS Code."
+        path="/"
+      />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Kobol',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Windows, macOS, Linux',
+        softwareVersion: releaseVersion,
+        downloadUrl: 'https://github.com/kobol-lang/kobol/releases/tag/v0.1.6',
+      }} />
       <Navbar />
       <main>
         <Hero />
@@ -661,6 +744,7 @@ function App() {
         <PrinciplesSection />
         <BlogSection />
         <DownloadSection />
+        <CapabilityPreviewSection />
         <SyntaxSection />
         <FeaturesSection />
         <SpecsSection />

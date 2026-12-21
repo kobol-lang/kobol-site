@@ -1,0 +1,52 @@
+import { Seo } from '../components/Seo'
+import { SiteShell } from '../components/SiteShell'
+
+const capabilities = [
+  ['Flow', 'State machines, jobs, batch, and durable workflows', 'https://github.com/kobol-lang/kobol-flow'],
+  ['Data', 'JDBC, messaging, RabbitMQ, Kafka, and persistence', 'https://github.com/kobol-lang/kobol-data'],
+  ['Observe', 'Tracing and OpenTelemetry', 'https://github.com/kobol-lang/kobol-observe'],
+  ['Rules', 'Policy evaluation and Drools', 'https://github.com/kobol-lang/kobol-rules'],
+  ['API', 'Token security, CORS, and OpenAPI', 'https://github.com/kobol-lang/kobol-api'],
+  ['Resilience', 'Timeout, retry, circuit breaker, and bulkhead', 'https://github.com/kobol-lang/kobol-resilience'],
+]
+
+export default function Capabilities() {
+  return (
+    <SiteShell>
+      <Seo
+        title="Kobol Enterprise Capabilities"
+        description="Published Kobol modules for flow, data, messaging, rules, APIs, resilience, and observability."
+        path="/capabilities"
+      />
+      <section className="py-24 px-4">
+        <div className="max-w-5xl mx-auto">
+          <h1 className="text-4xl font-bold text-clay-900 mb-4">Kobol capabilities</h1>
+          <p className="text-lg text-clay-600 mb-10 max-w-3xl">
+            Production modules remain independent and publish stable artifacts. Choose only the capabilities your application needs.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {capabilities.map(([name, description, url]) => (
+              <a
+                key={name}
+                href={url}
+                className="rounded-xl border border-clay-200 bg-warm-panel p-6 hover:border-clay-400 transition-colors"
+              >
+                <h2 className="text-xl font-semibold text-clay-900 mb-2">{name}</h2>
+                <p className="text-sm leading-relaxed text-clay-600">{description}</p>
+              </a>
+            ))}
+          </div>
+          <div className="mt-10 rounded-xl border border-clay-200 bg-clay-50 p-6">
+            <h2 className="text-xl font-semibold text-clay-900 mb-2">See them working together</h2>
+            <p className="text-clay-600 mb-4">
+              The capability examples cover a complete order-service slice with transactions, messaging, security, resilience, and tracing.
+            </p>
+            <a className="font-medium text-clay-700 underline" href="https://github.com/kobol-lang/kobol-capability-examples">
+              Open capability examples
+            </a>
+          </div>
+        </div>
+      </section>
+    </SiteShell>
+  )
+}

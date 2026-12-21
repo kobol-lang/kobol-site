@@ -1,0 +1,23 @@
+{
+  "index.html": {
+    "file": "assets/app-DBGzhjRB.js",
+    "name": "app",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/react-dom/client.js"
+    ],
+    "css": [
+      "assets/app-Cqu4btIs.css"
+    ]
+  },
+  "node_modules/react-dom/client.js": {
+    "file": "assets/client-oxSg9Xld.js",
+    "name": "client",
+    "src": "node_modules/react-dom/client.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  }
+}
