@@ -196,6 +196,188 @@ END-PROCEDURE`,
     ],
   },
   {
+    slug: 'kobol-observe-production-context',
+    title: 'Kobol Observe: Put Production Context Next to the Business Action',
+    description:
+      'Use Kobol Observe to make operation traces and metrics part of the procedure that owns the business action.',
+    summary: 'Measure the operation where it happens, without hiding tracing in unrelated wiring.',
+    datePublished: '2026-12-28',
+    sections: [
+      {
+        paragraphs: [
+          'A production incident is easier to explain when the trace matches the business operation. Logging only at HTTP or framework boundaries can leave the important transition unnamed.',
+          'Kobol Observe gives the procedure a visible operation scope and metric statement. The vendor exporter remains an adapter concern.',
+        ],
+      },
+      {
+        heading: 'Name the business operation',
+        paragraphs: [
+          'Wrap the part of the procedure that represents a real action. The trace name should describe the domain operation, not an internal method call.',
+        ],
+        code: `WITH OPERATION "banking.payment.accept" USING tracer:
+  -- Evaluate the payment rule and apply the business action here.
+  RECORD METRIC "banking.payments.accepted" ADD 1
+    USING meter DESCRIPTION "Payments accepted"
+END-OPERATION`,
+      },
+      {
+        heading: 'Where Observe helps',
+        paragraphs: [
+          'Use Observe for operation-level traces, counters, correlation flow, failure status, and adapter-neutral instrumentation. Add OpenTelemetry adapters when the deployment needs an external telemetry backend.',
+          'Keep low-level transport metrics in the adapter. Keep domain-level names and status in Kobol.',
+        ],
+      },
+      {
+        heading: 'Developer workflow',
+        paragraphs: [
+          'Test operation names and metric values with in-memory exporters. Then exercise one complete request through the public capability example and confirm traces follow the same correlation ID.',
+          'Maven: org.kobol-lang.observe:kobol-observe-core:0.1.6',
+          'Source: https://github.com/kobol-lang/kobol-observe',
+          'Example: https://github.com/kobol-lang/kobol-tutorial/tree/main/java-21/projects/banking-platform',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kobol-rules-business-policies',
+    title: 'Kobol Rules: Keep Policy Decisions Visible in the Business Procedure',
+    description:
+      'Evaluate versioned business policies from Kobol while policy engines and rule formats remain adapter details.',
+    summary: 'Name the policy, version it, provide facts, and inspect the result.',
+    datePublished: '2026-12-29',
+    sections: [
+      {
+        paragraphs: [
+          'Business rules often outlive the code path that invokes them. Limits, eligibility, pricing, and approval criteria change without becoming a new workflow.',
+          'Kobol Rules exposes a clear policy call from the procedure while the rule runtime decides how that policy is stored and evaluated.',
+        ],
+      },
+      {
+        heading: 'Evaluate a named policy',
+        paragraphs: [
+          'The caller supplies named facts and receives a typed result. The policy name and version remain visible in code review.',
+        ],
+        code: `EVALUATE POLICY "payment-limit" VERSION "1"
+  WITH facts
+  USING rules
+  GIVING decision`,
+      },
+      {
+        heading: 'Where Rules helps',
+        paragraphs: [
+          'Use Rules when policy owners need isolated, versioned decisions without rewriting the surrounding transaction or messaging flow. Keep calculation-heavy domain operations in normal procedures; keep externally governed decisions in policies.',
+          'Kobol Rules supports a core registry and vendor-specific adapters such as Drools.',
+        ],
+      },
+      {
+        heading: 'Developer workflow',
+        paragraphs: [
+          'Test the same facts against the registered policy version. Verify allow, deny, and unknown outcomes explicitly. Do not hide policy defaults inside infrastructure code.',
+          'Maven: org.kobol-lang.rules:kobol-rules-core:0.1.6',
+          'Source: https://github.com/kobol-lang/kobol-rules',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kobol-api-security-and-openapi',
+    title: 'Kobol API: Security and OpenAPI as Explicit Procedure Inputs',
+    description:
+      'Authenticate access tokens and generate OpenAPI metadata from typed Kobol application procedures.',
+    summary: 'Make security and API documentation explicit without moving business rules into the transport layer.',
+    datePublished: '2026-12-30',
+    sections: [
+      {
+        paragraphs: [
+          'API wiring is often scattered across annotations, middleware, route definitions, and generated documentation. Kobol API keeps authentication and OpenAPI generation visible as operations in the procedure.',
+        ],
+      },
+      {
+        heading: 'Authenticate before protected work',
+        paragraphs: [
+          'The procedure names the token validator and receives a principal. Transport adapters still map HTTP headers and errors; the business procedure consumes the verified identity.',
+        ],
+        code: `AUTHENTICATE TOKEN access-token USING token-validator GIVING principal`,
+      },
+      {
+        heading: 'Generate API documentation from metadata',
+        paragraphs: [
+          'OpenAPI generation uses endpoint metadata and a generator rather than duplicating route information in prose.',
+        ],
+        code: `GENERATE OPENAPI FROM api-metadata
+  WITH endpoint-catalog
+  USING openapi-generator
+  GIVING api-document`,
+      },
+      {
+        heading: 'Where API helps',
+        paragraphs: [
+          'Use API security for bearer-token validation, CORS policy, scopes, and plain security contracts. Use OpenAPI for endpoint catalogs and generated specifications.',
+          'Keep HTTP hosting, serialization, and framework choice at the Java adapter boundary.',
+        ],
+      },
+      {
+        heading: 'Developer workflow',
+        paragraphs: [
+          'Test missing, invalid, and insufficiently scoped tokens separately. Verify generated OpenAPI contains every public route and no hidden internal endpoint.',
+          'Maven: org.kobol-lang.api:kobol-api-security:0.1.6',
+          'Maven: org.kobol-lang.api:kobol-api-openapi:0.1.6',
+          'Source: https://github.com/kobol-lang/kobol-api',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kobol-resilience-failure-behavior',
+    title: 'Kobol Resilience: Name Failure Behavior Where the Business Operation Runs',
+    description:
+      'Apply timeout and retry policies in Kobol procedures with explicit names and explicit boundaries.',
+    summary: 'Make delay, retry, and failure behavior reviewable beside the operation they protect.',
+    datePublished: '2026-12-31',
+    sections: [
+      {
+        paragraphs: [
+          'A resilient system is not one that retries everything. It is one that names which operation may take time, which failures may repeat, and which boundaries must stop trying.',
+          'Kobol Resilience keeps that decision beside the business operation instead of hiding it in a broad annotation or global policy.',
+        ],
+      },
+      {
+        heading: 'Protect authorization with a timeout',
+        paragraphs: [
+          'The policy name identifies the operation for metrics and configuration. The wrapped block remains the readable unit of work.',
+        ],
+        code: `WITH TIMEOUT "banking.payment.authorize" USING resilience:
+  -- Evaluate the policy and update business metrics.
+END-TIMEOUT`,
+      },
+      {
+        heading: 'Retry an idempotent boundary',
+        paragraphs: [
+          'Retry only when the wrapped operation can safely repeat. Transaction and outbox patterns make that boundary explicit.',
+        ],
+        code: `WITH RETRY "banking.payment.publish" USING resilience:
+  TRANSACTION USING transactions AS unit:
+    PUBLISH envelope USING publisher
+  END-TRANSACTION
+END-RETRY`,
+      },
+      {
+        heading: 'Where Resilience helps',
+        paragraphs: [
+          'Use timeout, retry, circuit-breaker, and bulkhead policies around slow or failure-prone boundaries. Do not use them to conceal incorrect business logic or non-idempotent writes.',
+        ],
+      },
+      {
+        heading: 'Developer workflow',
+        paragraphs: [
+          'Test timing, retry count, terminal failure, and policy name. Test the wrapped operation directly and through the adapter. Make sure retries preserve idempotency.',
+          'Maven: org.kobol-lang.resilience:kobol-resilience-core:0.1.6',
+          'Source: https://github.com/kobol-lang/kobol-resilience',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'the-kobol-project',
     title: 'The Kobol Project',
     description:

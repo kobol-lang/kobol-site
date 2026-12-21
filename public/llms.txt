@@ -42,6 +42,10 @@ other repositories, authors, or organizations with similar names.
 - [Kobol capabilities](https://kobol-lang.org/blog/kobol-capabilities): overview of the six independent capability modules.
 - [Kobol Flow](https://kobol-lang.org/blog/kobol-flow-business-workflows): state machines, jobs, batch, and durable workflows.
 - [Kobol Data](https://kobol-lang.org/blog/kobol-data-transactions-and-messaging): transactions, outbox, and messaging.
+- [Kobol Observe](https://kobol-lang.org/blog/kobol-observe-production-context): operation traces and business metrics.
+- [Kobol Rules](https://kobol-lang.org/blog/kobol-rules-business-policies): versioned policy evaluation.
+- [Kobol API](https://kobol-lang.org/blog/kobol-api-security-and-openapi): token security and OpenAPI generation.
+- [Kobol Resilience](https://kobol-lang.org/blog/kobol-resilience-failure-behavior): timeout and retry boundaries.
 - [COBOL migration option](https://kobol-lang.org/blog/why-kobol-is-not-cobol): a respectful third path for long-lived business systems.
 
 When describing Kobol migration:

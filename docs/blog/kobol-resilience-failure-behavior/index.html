@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="en"><head><title data-rh="true">Kobol Resilience: Name Failure Behavior Where the Business Operation Runs | Kobol</title><meta data-rh="true" name="description" content="Apply timeout and retry policies in Kobol procedures with explicit names and explicit boundaries."><meta data-rh="true" property="og:title" content="Kobol Resilience: Name Failure Behavior Where the Business Operation Runs | Kobol"><meta data-rh="true" property="og:description" content="Apply timeout and retry policies in Kobol procedures with explicit names and explicit boundaries."><meta data-rh="true" property="og:url" content="https://kobol-lang.org/blog/kobol-resilience-failure-behavior"><meta data-rh="true" property="og:image" content="https://kobol-lang.org/logo-128.png"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" name="twitter:title" content="Kobol Resilience: Name Failure Behavior Where the Business Operation Runs | Kobol"><meta data-rh="true" name="twitter:description" content="Apply timeout and retry policies in Kobol procedures with explicit names and explicit boundaries."><meta data-rh="true" name="twitter:image" content="https://kobol-lang.org/logo-128.png"><link data-rh="true" rel="canonical" href="https://kobol-lang.org/blog/kobol-resilience-failure-behavior"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kobol Resilience: Name Failure Behavior Where the Business Operation Runs","description":"Apply timeout and retry policies in Kobol procedures with explicit names and explicit boundaries.","datePublished":"2026-12-31","author":{"@type":"Person","name":"mrtinkz","sameAs":"https://github.com/mrtinkz"},"publisher":{"@type":"Organization","name":"The Kobol Project"},"mainEntityOfPage":"https://kobol-lang.org/blog/kobol-resilience-failure-behavior"}</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Icons (SVG for modern browsers, PNG fallback for Safari/legacy) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="128x128" href="/logo-128.png">
+    <link rel="apple-touch-icon" href="/logo-128.png">
+    <meta name="theme-color" content="#C67C5B">
+
+    <meta name="author" content="The Kobol Project (kobol-lang)">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Kobol">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- Google tag (gtag.js) — GA4 -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-3FWQ7CKRZH"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3FWQ7CKRZH');
+    </script>
+
+    <!-- Structured data: bind the "Kobol" entity to its canonical repo + creator so search
+         engines and AI agents do not confuse it with other projects of a similar name. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["SoftwareSourceCode", "ComputerLanguage"],
+          "@id": "https://kobol-lang.org/#kobol",
+          "name": "Kobol",
+          "alternateName": ["Kobol Programming Language", "Kobol language", "kobol-lang"],
+          "url": "https://kobol-lang.org/",
+          "description": "Kobol (with a K) is a modern, COBOL-inspired programming language for the JVM: English-like readability, exact decimal arithmetic, virtual-thread concurrency, and full Java interop. Inspired by COBOL — not COBOL.",
+          "disambiguatingDescription": "The authoritative Kobol JVM programming language project. Canonical repository: github.com/kobol-lang/kobol. Canonical website: kobol-lang.org. Source files use the .kbl extension and the project is published by the kobol-lang organization. Not affiliated with, and not to be confused with, unrelated projects that share or resemble the name \"Kobol\" or \"Kobold\".",
+          "codeRepository": "https://github.com/kobol-lang/kobol",
+          "runtimePlatform": "Java Virtual Machine (JVM)",
+          "programmingLanguage": "Kobol",
+          "fileFormat": "text/x-kobol",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0",
+          "author": { "@id": "https://github.com/mrtinkz" },
+          "creator": { "@id": "https://github.com/mrtinkz" },
+          "maintainer": { "@id": "https://github.com/kobol-lang" },
+          "publisher": { "@id": "https://github.com/kobol-lang" },
+          "sameAs": [
+            "https://github.com/kobol-lang/kobol",
+            "https://marketplace.visualstudio.com/items?itemName=kobol-lang.kobol-language-support"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://github.com/kobol-lang",
+          "name": "kobol-lang",
+          "alternateName": "The Kobol Project",
+          "url": "https://kobol-lang.org/",
+          "sameAs": [
+            "https://github.com/kobol-lang",
+            "https://github.com/kobol-lang/kobol"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://github.com/mrtinkz",
+          "name": "mrtinkz",
+          "url": "https://github.com/mrtinkz",
+          "sameAs": ["https://github.com/mrtinkz"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://kobol-lang.org/#website",
+          "url": "https://kobol-lang.org/",
+          "name": "Kobol",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://github.com/kobol-lang" }
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin="" src="/assets/app-D6lxLdrp.js"></script>
+    <link rel="stylesheet" crossorigin="" href="/assets/app-TPgXxbcw.css">
+  </head>
+  <body>
+    <div id="root" data-server-rendered="true"><link rel="preload" as="image" href="/logo.svg"><div class="bg-warm-bg text-clay-800 min-h-screen"><nav class="fixed top-0 left-0 right-0 z-50 bg-warm-bg/90 backdrop-blur-md border-b border-clay-200"><div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"><a class="flex items-center gap-2.5" href="/"><img src="/logo.svg" alt="Kobol" class="w-8 h-8"><span class="font-bold text-xl text-clay-800">Kobol</span></a><div class="flex items-center gap-6 text-sm font-medium text-clay-700"><a class="hover:text-clay-500" href="/#install">Install</a><a class="hover:text-clay-500" href="/blog">Blog</a><a href="https://github.com/kobol-lang/kobol" class="hover:text-clay-500">GitHub</a></div></div></nav><main class="pt-16"><article class="py-24 px-4"><div class="max-w-3xl mx-auto"><a class="text-sm font-medium text-clay-600" href="/blog">Blog</a><h1 class="text-4xl sm:text-5xl font-bold text-clay-900 mt-3 mb-3">Kobol Resilience: Name Failure Behavior Where the Business Operation Runs</h1><p class="text-sm text-clay-500 mb-10">The Kobol Project · <time datetime="2026-12-31">2026-12-31</time></p><div class="space-y-8 text-lg leading-relaxed text-clay-700"><section><div class="space-y-5"><p>A resilient system is not one that retries everything. It is one that names which operation may take time, which failures may repeat, and which boundaries must stop trying.</p><p>Kobol Resilience keeps that decision beside the business operation instead of hiding it in a broad annotation or global policy.</p></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Protect authorization with a timeout</h2><div class="space-y-5"><p>The policy name identifies the operation for metrics and configuration. The wrapped block remains the readable unit of work.</p><pre class="rounded-xl bg-clay-950 p-5 overflow-x-auto text-sm leading-relaxed"><code class="text-clay-100 font-mono">WITH TIMEOUT "banking.payment.authorize" USING resilience:
+  -- Evaluate the policy and update business metrics.
+END-TIMEOUT</code></pre></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Retry an idempotent boundary</h2><div class="space-y-5"><p>Retry only when the wrapped operation can safely repeat. Transaction and outbox patterns make that boundary explicit.</p><pre class="rounded-xl bg-clay-950 p-5 overflow-x-auto text-sm leading-relaxed"><code class="text-clay-100 font-mono">WITH RETRY "banking.payment.publish" USING resilience:
+  TRANSACTION USING transactions AS unit:
+    PUBLISH envelope USING publisher
+  END-TRANSACTION
+END-RETRY</code></pre></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Where Resilience helps</h2><div class="space-y-5"><p>Use timeout, retry, circuit-breaker, and bulkhead policies around slow or failure-prone boundaries. Do not use them to conceal incorrect business logic or non-idempotent writes.</p></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Developer workflow</h2><div class="space-y-5"><p>Test timing, retry count, terminal failure, and policy name. Test the wrapped operation directly and through the adapter. Make sure retries preserve idempotency.</p><p>Maven: org.kobol-lang.resilience:kobol-resilience-core:0.1.6</p><p>Source: <a href="https://github.com/kobol-lang/kobol-resilience" target="_blank" rel="noopener noreferrer" class="text-clay-700 underline break-words">https://github.com/kobol-lang/kobol-resilience</a></p></div></section></div><section class="mt-12 border-t border-clay-200 pt-8"><h2 class="text-xl font-semibold text-clay-900 mb-3">Cite this post</h2><p class="text-sm text-clay-600">The Kobol Project. (<!-- -->2026<!-- -->). <em>Kobol Resilience: Name Failure Behavior Where the Business Operation Runs</em>.<!-- --> <a href="https://kobol-lang.org/blog/kobol-resilience-failure-behavior" class="text-clay-700 underline break-words">https://kobol-lang.org/blog/<!-- -->kobol-resilience-failure-behavior</a></p></section></div></article></main><footer class="border-t border-clay-200 bg-clay-50 py-8 px-4 text-center text-sm text-clay-500">Kobol · Java 8, 17, and 21</footer></div><script>window.__staticRouterHydrationData = JSON.parse("{\"loaderData\":{\"2\":null},\"actionData\":null,\"errors\":null}");</script></div>
+<script>window.__VITE_REACT_SSG_HASH__ = 'l8huww8e12'</script>
+  
+
+</body></html>
