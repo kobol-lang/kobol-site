@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { SiteFooter } from './SiteFooter'
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -18,9 +19,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </nav>
       <main className="pt-16">{children}</main>
-      <footer className="border-t border-clay-200 bg-clay-50 py-8 px-4 text-center text-sm text-clay-500">
-        Kobol · Java 8, 17, and 21
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
