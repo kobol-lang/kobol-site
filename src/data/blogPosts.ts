@@ -20,7 +20,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description:
       'How Kobol Flow, Data, Observe, Rules, API, and Resilience keep business behavior readable while each module owns its adapter boundary.',
     summary: 'Choose the capabilities an application needs without growing one monolithic runtime.',
-    datePublished: '2026-12-25',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -70,7 +70,7 @@ END-TRANSACTION`,
     description:
       'Use Kobol Flow for state machines, jobs, batch work, and durable events with explicit transitions and runtime boundaries.',
     summary: 'Model long-lived business movement with states, events, jobs, and durable waits.',
-    datePublished: '2026-12-26',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -139,7 +139,7 @@ END-WORKFLOW`,
     description:
       'Use Kobol Data for explicit JDBC transactions, messaging, and reliable outbox patterns without hidden transaction state.',
     summary: 'Keep database work and event publication inside one visible transaction boundary.',
-    datePublished: '2026-12-27',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -479,7 +479,7 @@ END-RETRY`,
     description:
       'A respectful case for Kobol as a migration option when keeping a legacy language and rewriting into unrelated syntax both carry unacceptable costs.',
     summary: 'Preserve business readability without preserving the legacy runtime model.',
-    datePublished: '2026-12-22',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -547,7 +547,7 @@ END-RETRY`,
     description:
       'The Kobol extension supports Java 8, 17, and 21 without creating competing editor extensions.',
     summary: 'One extension. One language ID. Three compiler targets.',
-    datePublished: '2026-12-23',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -587,7 +587,7 @@ END-RETRY`,
     description:
       'A public Kobol banking example covers domain rules, persistence, messaging, observability, and JVM Testcontainers.',
     summary: 'One project proves Kobol across real business flow and infrastructure.',
-    datePublished: '2026-12-24',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
