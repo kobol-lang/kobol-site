@@ -4,6 +4,14 @@ import { Seo } from '../components/Seo'
 import { SiteShell } from '../components/SiteShell'
 import { getBlogPost } from '../data/blogPosts'
 
+function linkify(text: string) {
+  return text.split(/(https?:\/\/[^\s]+)/g).map((part, index) =>
+    part.match(/^https?:\/\//)
+      ? <a key={`${part}-${index}`} href={part} target="_blank" rel="noopener noreferrer" className="text-clay-700 underline break-words">{part}</a>
+      : part
+  )
+}
+
 export default function BlogPost() {
   const { slug = '' } = useParams()
   const post = getBlogPost(slug)
@@ -36,11 +44,23 @@ export default function BlogPost() {
               <section key={`${post.slug}-${index}`}>
                 {section.heading && <h2 className="text-2xl font-semibold text-clay-900 mb-3">{section.heading}</h2>}
                 <div className="space-y-5">
-                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{linkify(paragraph)}</p>)}
                 </div>
               </section>
             ))}
           </div>
+          <section className="mt-12 border-t border-clay-200 pt-8">
+            <h2 className="text-xl font-semibold text-clay-900 mb-3">Cite this post</h2>
+            <p className="text-sm text-clay-600">
+              The Kobol Project. ({new Date(post.datePublished).getUTCFullYear()}). <em>{post.title}</em>.{' '}
+              <a
+                href={`https://kobol-lang.org/blog/${post.slug}`}
+                className="text-clay-700 underline break-words"
+              >
+                https://kobol-lang.org/blog/{post.slug}
+              </a>
+            </p>
+          </section>
         </div>
       </article>
     </SiteShell>
