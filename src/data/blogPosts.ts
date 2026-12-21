@@ -171,9 +171,9 @@ END-PROCEDURE`,
         paragraphs: [
           'Publishing is a named action with a concrete publisher. Consuming uses the consumer and the received message. Retry, rejection, and acknowledgement remain visible to code review.',
         ],
-        code: `PROCEDURE ConsumePayment USING consumer : MessageConsumer:
+        code: `PROCEDURE Register USING consumer : MessageConsumer:
   CONSUME USING consumer AS message:
-    -- Validate and apply the event here.
+    DISPLAY "banking payment received"
   END-CONSUME
 END-PROCEDURE`,
       },
@@ -201,7 +201,7 @@ END-PROCEDURE`,
     description:
       'Use Kobol Observe to make operation traces and metrics part of the procedure that owns the business action.',
     summary: 'Measure the operation where it happens, without hiding tracing in unrelated wiring.',
-    datePublished: '2026-12-28',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -215,7 +215,10 @@ END-PROCEDURE`,
           'Wrap the part of the procedure that represents a real action. The trace name should describe the domain operation, not an internal method call.',
         ],
         code: `WITH OPERATION "banking.payment.accept" USING tracer:
-  -- Evaluate the payment rule and apply the business action here.
+  EVALUATE POLICY "payment-limit" VERSION "1"
+    WITH facts
+    USING rules
+    GIVING decision
   RECORD METRIC "banking.payments.accepted" ADD 1
     USING meter DESCRIPTION "Payments accepted"
 END-OPERATION`,
@@ -244,7 +247,7 @@ END-OPERATION`,
     description:
       'Evaluate versioned business policies from Kobol while policy engines and rule formats remain adapter details.',
     summary: 'Name the policy, version it, provide facts, and inspect the result.',
-    datePublished: '2026-12-29',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -272,7 +275,7 @@ END-OPERATION`,
       {
         heading: 'Developer workflow',
         paragraphs: [
-          'Test the same facts against the registered policy version. Verify allow, deny, and unknown outcomes explicitly. Do not hide policy defaults inside infrastructure code.',
+          'Test the same facts against the registered policy version. Verify matched rules, emitted outputs, warnings, and traces explicitly. Do not hide policy defaults inside infrastructure code.',
           'Maven: org.kobol-lang.rules:kobol-rules-core:0.1.6',
           'Source: https://github.com/kobol-lang/kobol-rules',
         ],
@@ -285,7 +288,7 @@ END-OPERATION`,
     description:
       'Authenticate access tokens and generate OpenAPI metadata from typed Kobol application procedures.',
     summary: 'Make security and API documentation explicit without moving business rules into the transport layer.',
-    datePublished: '2026-12-30',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -333,7 +336,7 @@ END-OPERATION`,
     description:
       'Apply timeout and retry policies in Kobol procedures with explicit names and explicit boundaries.',
     summary: 'Make delay, retry, and failure behavior reviewable beside the operation they protect.',
-    datePublished: '2026-12-31',
+    datePublished: '2026-12-21',
     sections: [
       {
         paragraphs: [
@@ -347,7 +350,14 @@ END-OPERATION`,
           'The policy name identifies the operation for metrics and configuration. The wrapped block remains the readable unit of work.',
         ],
         code: `WITH TIMEOUT "banking.payment.authorize" USING resilience:
-  -- Evaluate the policy and update business metrics.
+  WITH OPERATION "banking.payment.accept" USING tracer:
+    EVALUATE POLICY "payment-limit" VERSION "1"
+      WITH facts
+      USING rules
+      GIVING decision
+    RECORD METRIC "banking.payments.accepted" ADD 1
+      USING meter DESCRIPTION "Payments accepted"
+  END-OPERATION
 END-TIMEOUT`,
       },
       {
@@ -364,7 +374,8 @@ END-RETRY`,
       {
         heading: 'Where Resilience helps',
         paragraphs: [
-          'Use timeout, retry, circuit-breaker, and bulkhead policies around slow or failure-prone boundaries. Do not use them to conceal incorrect business logic or non-idempotent writes.',
+          'Use the Kobol timeout and retry blocks around slow or failure-prone boundaries. The Java resilience ports also expose circuit-breaker and bulkhead policies for adapter-level composition.',
+          'Do not use resilience controls to conceal incorrect business logic or non-idempotent writes.',
         ],
       },
       {

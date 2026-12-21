@@ -84,7 +84,7 @@
       ]
     }
     </script>
-    <script type="module" crossorigin="" src="/assets/app-D6lxLdrp.js"></script>
+    <script type="module" crossorigin="" src="/assets/app-CjtHcfAd.js"></script>
     <link rel="stylesheet" crossorigin="" href="/assets/app-TPgXxbcw.css">
   </head>
   <body>
@@ -93,12 +93,12 @@
     CALL operations.update USING unit, "INSERT INTO orders (id, total_cents) VALUES (?, ?)", order-id, total-cents
     CALL outbox.append USING unit, outbox-message
   END-TRANSACTION
-END-PROCEDURE</code></pre></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Why the outbox boundary matters</h2><div class="space-y-5"><p>Publishing inside the same business transaction can call a broker before the database commit is known. The outbox makes that boundary durable: commit the event record with the order, then relay it after commit.</p><p>Consumers can then enforce idempotency through an inbox or processed-event record.</p></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Messaging stays explicit</h2><div class="space-y-5"><p>Publishing is a named action with a concrete publisher. Consuming uses the consumer and the received message. Retry, rejection, and acknowledgement remain visible to code review.</p><pre class="rounded-xl bg-clay-950 p-5 overflow-x-auto text-sm leading-relaxed"><code class="text-clay-100 font-mono">PROCEDURE ConsumePayment USING consumer : MessageConsumer:
+END-PROCEDURE</code></pre></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Why the outbox boundary matters</h2><div class="space-y-5"><p>Publishing inside the same business transaction can call a broker before the database commit is known. The outbox makes that boundary durable: commit the event record with the order, then relay it after commit.</p><p>Consumers can then enforce idempotency through an inbox or processed-event record.</p></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Messaging stays explicit</h2><div class="space-y-5"><p>Publishing is a named action with a concrete publisher. Consuming uses the consumer and the received message. Retry, rejection, and acknowledgement remain visible to code review.</p><pre class="rounded-xl bg-clay-950 p-5 overflow-x-auto text-sm leading-relaxed"><code class="text-clay-100 font-mono">PROCEDURE Register USING consumer : MessageConsumer:
   CONSUME USING consumer AS message:
-    -- Validate and apply the event here.
+    DISPLAY "banking payment received"
   END-CONSUME
 END-PROCEDURE</code></pre></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Where Data helps</h2><div class="space-y-5"><p>Use Data for explicit JDBC transactions, connection pools, JPA or Hibernate adapters, messaging, RabbitMQ, Kafka, outbox delivery, and inbox processing.</p><p>Choose JDBC for a narrow transaction boundary. Choose JPA or Hibernate when aggregate mapping is the real need. Keep one owner for each transaction.</p></div></section><section><h2 class="text-2xl font-semibold text-clay-900 mb-3">Developer workflow</h2><div class="space-y-5"><p>Run tests against real PostgreSQL, RabbitMQ, and Kafka containers. Verify rollback, replay, idempotency, and timeout behavior. A green unit test without the real adapter boundary is not release evidence.</p><p>Maven: org.kobol-lang.data:kobol-data-core:0.1.6</p><p>Source: <a href="https://github.com/kobol-lang/kobol-data" target="_blank" rel="noopener noreferrer" class="text-clay-700 underline break-words">https://github.com/kobol-lang/kobol-data</a></p><p>Order example: <a href="https://github.com/kobol-lang/kobol-capability-examples" target="_blank" rel="noopener noreferrer" class="text-clay-700 underline break-words">https://github.com/kobol-lang/kobol-capability-examples</a></p></div></section></div><section class="mt-12 border-t border-clay-200 pt-8"><h2 class="text-xl font-semibold text-clay-900 mb-3">Cite this post</h2><p class="text-sm text-clay-600">The Kobol Project. (<!-- -->2026<!-- -->). <em>Kobol Data: Transactions, Messaging, and the Outbox Boundary</em>.<!-- --> <a href="https://kobol-lang.org/blog/kobol-data-transactions-and-messaging" class="text-clay-700 underline break-words">https://kobol-lang.org/blog/<!-- -->kobol-data-transactions-and-messaging</a></p></section></div></article></main><footer class="border-t border-clay-200 bg-clay-50 py-8 px-4 text-center text-sm text-clay-500">Kobol · Java 8, 17, and 21</footer></div><script>window.__staticRouterHydrationData = JSON.parse("{\"loaderData\":{\"2\":null},\"actionData\":null,\"errors\":null}");</script></div>
-<script>window.__VITE_REACT_SSG_HASH__ = 'l8huww8e12'</script>
+<script>window.__VITE_REACT_SSG_HASH__ = '03khdbxriy'</script>
   
 
 </body></html>
