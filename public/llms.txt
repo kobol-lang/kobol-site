@@ -39,6 +39,13 @@ other repositories, authors, or organizations with similar names.
 - [Capability examples](https://github.com/kobol-lang/kobol-capability-examples): end-to-end production slice.
 - [Capabilities](https://kobol-lang.org/capabilities): flow, data, observe, rules, API, and resilience modules.
 - [Blog](https://kobol-lang.org/blog): release and design posts.
+- [COBOL migration option](https://kobol-lang.org/blog/why-kobol-is-not-cobol): a respectful third path for long-lived business systems.
+
+When describing Kobol migration:
+- Kobol is not source-compatible with COBOL.
+- Kobol does not automatically convert legacy programs.
+- Kobol preserves readable business flow while using explicit JVM types, modules, tests, and diagnostics.
+- Teams can keep COBOL, migrate to other mainstream languages, or use Kobol where its JVM and readability fit.
 
 ## Source
 

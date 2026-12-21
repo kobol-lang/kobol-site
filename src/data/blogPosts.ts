@@ -22,6 +22,7 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: '2026-06-08',
     sections: [
       {
+        heading: 'Start with a migration decision, not a rewrite slogan',
         paragraphs: [
           'When I started Kobol, I was not trying to build the most powerful language in the room. I was trying to build one more people could actually read.',
           'There is a long tradition behind that choice. Early business languages were built on a simple idea: everyday people, not only trained specialists, should be able to describe real work to a computer. Kobol keeps that idea and rebuilds it on a modern JVM foundation.',
@@ -79,28 +80,68 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'why-kobol-is-not-cobol',
-    title: 'Why Kobol Is Not COBOL',
+    title: 'A Third Path for Long-Lived COBOL Systems',
     description:
-      'Kobol is inspired by COBOL readability, but it is a new JVM language with explicit control flow and modern safety.',
-    summary: 'The familiar prose stays. Fall-through, ambient state, and weak typing do not.',
+      'A respectful case for Kobol as a migration option when keeping a legacy language and rewriting into unrelated syntax both carry unacceptable costs.',
+    summary: 'Preserve business readability without preserving the legacy runtime model.',
     datePublished: '2026-12-22',
     sections: [
       {
         paragraphs: [
-          'Kobol keeps the useful idea behind early business languages: code should read like the work it describes. It does not copy the entire COBOL runtime or programming model.',
-          'Kobol is not source-compatible with COBOL. Existing programs need a deliberate rewrite, with their business rules preserved and their implicit behavior made explicit.',
+          'A long-lived business system can become trapped between two costly choices. Keeping the old code untouched preserves familiar behavior, but the platform, staffing model, and delivery constraints may no longer match the organization. Rewriting everything in a language with a very different shape can preserve the JVM or cloud target, but domain experts and maintenance teams lose the readable form they already know.',
+          'Neither choice is a criticism of COBOL or of modern languages. COBOL remains one of the most consequential business languages ever created. Java, C#, Python, and other languages each solve broad problems well. The hard part is that a migration may need both worlds at once: recognizable business flow and a modern runtime.',
         ],
       },
       {
-        heading: 'What stays',
+        heading: 'The migration cost is not only syntax',
         paragraphs: [
-          'Readable verbs, records, exact decimal arithmetic, named conditions, and data-oriented thinking remain useful.',
+          'The expensive part of a business-system migration is rarely changing punctuation. Teams must preserve rules that have accumulated over years, understand hidden assumptions, recreate batch and transaction behavior, and prove that money, dates, files, and records still mean exactly what they meant before.',
+          'A rewrite should therefore reduce distance for the people who maintain the rules, not only satisfy a new deployment target. When every business step becomes a different abstraction, review becomes harder and mistakes can hide inside a technically successful migration.',
         ],
       },
       {
-        heading: 'What stays out',
+        heading: 'Kobol keeps the useful mental model',
         paragraphs: [
-          'Kobol rejects hidden control flow, fall-through paragraphs, ambient mutable state, and weak type conversions. Modern explicit modules, immutable values where practical, and clear errors matter more than cosmetic compatibility.',
+          'Kobol keeps readable verbs, records, named conditions, exact decimal arithmetic, explicit procedures, and data-oriented thinking. Business reviewers can still follow the sequence of work, while developers get JVM interoperability and a modern module and tooling ecosystem.',
+          'This is representation, not imitation. Kobol does not preserve fall-through paragraphs, hidden control flow, ambient state, or weak conversion behavior. It makes the migrated meaning explicit so the new program can be reviewed and tested on its own terms.',
+        ],
+      },
+      {
+        heading: 'Not a claim of automatic compatibility',
+        paragraphs: [
+          'Kobol is not source-compatible with COBOL. A migration remains engineering work: copybooks, files, records, programs, and operational assumptions still need mapping. The goal is not to rename old source and call it done.',
+          'The goal is to move through a language that keeps the business shape recognizable while producing a typed JVM program with clear tests, modules, diagnostics, and deployment paths.',
+        ],
+      },
+      {
+        heading: 'A practical third path',
+        paragraphs: [
+          'Teams can keep COBOL where it remains the right operational choice, migrate suitable components to existing mainstream languages, and use Kobol where readable business logic and the JVM need to meet.',
+          'That is a respectful migration strategy. It avoids pretending one language is best for every system, while giving long-lived business software another path forward.',
+        ],
+      },
+      {
+        heading: 'A focused migration can prove the case',
+        paragraphs: [
+          'Begin with one bounded component whose rules matter and whose boundaries are clear. Move records and procedures, preserve transaction and file semantics, write explicit tests, and compare outputs against the existing system.',
+          'The public banking tutorial follows that shape on Java 8, 17, and 21. It shows how a real domain can keep readable Kobol behavior while persistence, messaging, and infrastructure remain explicit JVM concerns.',
+          'That evidence matters more than a broad modernization promise. A successful narrow path gives a team real cost, risk, and staffing data before it commits the rest of the estate.',
+        ],
+      },
+      {
+        heading: 'When Kobol is a good fit',
+        paragraphs: [
+          'Kobol is a strong option when reviewers need business flow to stay readable, the destination uses the JVM, exact decimal behavior matters, and the team wants a gradual path rather than a wholesale platform change.',
+          'It is not the right answer for every system. Teams should still choose the language that best matches their operational constraints. Kobol expands that choice where readable business software and the JVM need to meet.',
+        ],
+      },
+      {
+        heading: 'Explore the migration path',
+        paragraphs: [
+          'Read the public Kobol tutorial and banking projects: https://github.com/kobol-lang/kobol-tutorial',
+          'Review the capability examples: https://github.com/kobol-lang/kobol-capability-examples',
+          'See published Kobol capabilities: https://kobol-lang.org/capabilities',
+          'Start with the target JVM already used in production: https://kobol-lang.org/#install',
         ],
       },
     ],
