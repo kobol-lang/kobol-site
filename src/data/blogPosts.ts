@@ -22,7 +22,6 @@ export const BLOG_POSTS: BlogPost[] = [
     datePublished: '2026-06-08',
     sections: [
       {
-        heading: 'Start with a migration decision, not a rewrite slogan',
         paragraphs: [
           'When I started Kobol, I was not trying to build the most powerful language in the room. I was trying to build one more people could actually read.',
           'There is a long tradition behind that choice. Early business languages were built on a simple idea: everyday people, not only trained specialists, should be able to describe real work to a computer. Kobol keeps that idea and rebuilds it on a modern JVM foundation.',
@@ -64,6 +63,13 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
+        heading: 'Why the target JVM matters',
+        paragraphs: [
+          'Runtime compatibility shapes more than the first install. It controls dependency selection, bytecode, test execution, container images, and the support floor for production teams.',
+          'A project that must run on Java 8 needs those limits enforced across the dependency graph. A Java 21 project can use newer JVM facilities such as virtual threads. A Java 17 project sits between those constraints and capabilities.',
+        ],
+      },
+      {
         heading: 'Choose the floor, not a dialect',
         paragraphs: [
           'Use Java 21 for the newest JVM capabilities. Use Java 17 for modern long-term support environments. Use Java 8 where legacy infrastructure is still part of the real system.',
@@ -71,9 +77,23 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
+        heading: 'Published as one release family',
+        paragraphs: [
+          'Core and Compact releases use the same 0.1.6 version, but remain separate products. Core publishes the Java 21 compiler and runtime. Compact publishes Java 8 and Java 17 distributions with target-specific artifacts.',
+          'That separation lets teams select the correct JVM floor without forcing all capability modules to move at once.',
+        ],
+      },
+      {
         heading: 'One editor story',
         paragraphs: [
           'The shared kobol-lang.kobol-language-support extension works on all three targets. Set the runtime target to 21, 17, or 8 and the extension selects the matching compiler.',
+        ],
+      },
+      {
+        heading: 'Proof before convenience',
+        paragraphs: [
+          'Each compiler line is tested with its own JVM. Public tutorials compile and run 30 lessons per target, while the banking validation projects prove integration through PostgreSQL, RabbitMQ, and Kafka.',
+          'The result is a three-target release model with a single language story and explicit compatibility boundaries.',
         ],
       },
     ],
@@ -161,9 +181,27 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
+        heading: 'Different editors, one extension identity',
+        paragraphs: [
+          'The same package ID is published to the Visual Studio Marketplace and Open VSX. Users get one language identity regardless of which editor marketplace they use.',
+        ],
+      },
+      {
         heading: 'What remains shared',
         paragraphs: [
           'Syntax highlighting, snippets, diagnostics, navigation, tests, and commands use one codebase. The compiler target changes; the editor identity does not.',
+        ],
+      },
+      {
+        heading: 'What changes per target',
+        paragraphs: [
+          'The extension does not pretend that Java 8 and Java 21 are interchangeable. Each target resolves its own compiler release and starts the matching LSP implementation. Java 21 prefers the native compiler with a fat-JAR fallback. Compact uses the matching Java 8 or Java 17 archive.',
+        ],
+      },
+      {
+        heading: 'Why this matters for teams',
+        paragraphs: [
+          'Teams can standardize one editor workflow while projects move across different JVM floors. Training, snippets, diagnostics, and navigation remain stable, and deployment compatibility stays explicit.',
         ],
       },
     ],
@@ -188,9 +226,36 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
+        heading: 'Infrastructure remains explicit',
+        paragraphs: [
+          'The sample starts PostgreSQL, RabbitMQ, and Kafka through Testcontainers. Those dependencies make the failure modes visible: transactions must commit correctly, messages must be acknowledged, and retries must not duplicate effects.',
+        ],
+      },
+      {
         heading: 'The proof runs in CI',
         paragraphs: [
           'The tutorial workflow compiles public lessons and runs Testcontainers validation on Java 8, 17, and 21. The capability example separately verifies the order-service slice against stable Maven artifacts.',
+        ],
+      },
+      {
+        heading: 'What the example proves',
+        paragraphs: [
+          'The order service proves one transaction owner, atomic business and outbox writes, idempotent projection, correlation propagation, security checks, and resilience around requests.',
+          'The banking tutorial expands that evidence across Java 8, 17, and 21 with flow, jobs, durable workflows, rules, persistence, messaging, and observability.',
+        ],
+      },
+      {
+        heading: 'Use it as an integration model',
+        paragraphs: [
+          'Start with the module that owns the business problem. Add vendor adapters only at the boundary. Keep configuration and infrastructure visible. Then test the full path against real services before treating the example as a reusable design.',
+        ],
+      },
+      {
+        heading: 'Explore the code',
+        paragraphs: [
+          'Capability examples: https://github.com/kobol-lang/kobol-capability-examples',
+          'Tutorial projects: https://github.com/kobol-lang/kobol-tutorial',
+          'Published capability modules: https://kobol-lang.org/capabilities',
         ],
       },
     ],
