@@ -537,7 +537,7 @@ function CommandBlock({ code }: { code: string }) {
 
 type JavaTarget = "21" | "17" | "8"
 
-const releaseVersion = "0.1.6"
+const releaseVersion = "0.1.7"
 
 function installCommand(os: OS, target: JavaTarget): { note: string; code: string } {
   if (os === "windows") {
@@ -560,8 +560,8 @@ function installCommand(os: OS, target: JavaTarget): { note: string; code: strin
     ? `kobolc-${releaseVersion}.jar`
     : `kobol-${target}-${releaseVersion}.zip`
   const base = target === "21"
-    ? "https://github.com/kobol-lang/kobol/releases/download/v0.1.6"
-    : "https://github.com/kobol-lang/kobol-compact/releases/download/v0.1.6"
+    ? `https://github.com/kobol-lang/kobol/releases/download/v${releaseVersion}`
+    : `https://github.com/kobol-lang/kobol-compact/releases/download/v${releaseVersion}`
   return {
     note: `Download the Java ${target} release:`,
     code: `curl -fsSL -O ${base}/${artifact}`,
@@ -579,8 +579,8 @@ function DownloadSection() {
     unknown: "Your platform",
   }
   const maven = target === "21"
-    ? 'implementation("org.kobol-lang:compiler:0.1.6")'
-    : 'implementation("org.kobol-lang.compact:compiler-' + target + ':0.1.6")'
+    ? `implementation("org.kobol-lang:compiler:${releaseVersion}")`
+    : `implementation("org.kobol-lang.compact:compiler-${target}:${releaseVersion}")`
 
   return (
     <section id="install" className="py-20 sm:py-28 px-4">
@@ -660,8 +660,8 @@ function App() {
   return (
     <div className="bg-warm-bg text-clay-800 min-h-screen">
       <Seo
-        title="Kobol 0.1.6 for Java 8, 17, and 21"
-        description="Install Kobol 0.1.6 for Java 8, 17, or 21 with Homebrew, Chocolatey, Docker, Maven, GitHub Releases, and VS Code."
+        title="Kobol 0.1.7 for Java 8, 17, and 21"
+        description="Install Kobol 0.1.7 for Java 8, 17, or 21 with Homebrew, Chocolatey, Docker, Maven, GitHub Releases, and VS Code."
         path="/"
       />
       <JsonLd data={{
@@ -671,7 +671,7 @@ function App() {
         applicationCategory: 'DeveloperApplication',
         operatingSystem: 'Windows, macOS, Linux',
         softwareVersion: releaseVersion,
-        downloadUrl: 'https://github.com/kobol-lang/kobol/releases/tag/v0.1.6',
+        downloadUrl: `https://github.com/kobol-lang/kobol/releases/tag/v${releaseVersion}`,
       }} />
       <SiteHeader />
       <main>

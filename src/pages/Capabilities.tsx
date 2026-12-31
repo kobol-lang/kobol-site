@@ -36,6 +36,24 @@ export default function Capabilities() {
               </a>
             ))}
           </div>
+          <div className="mt-10 rounded-xl border border-clay-200 bg-white p-6">
+            <h2 className="text-xl font-semibold text-clay-900 mb-2">Native Kobol, explicit behavior</h2>
+            <p className="text-clay-600 mb-4">
+              Use Kobol terms for record storage, scopes, CORS, health, audit, bulkheads, and circuit breakers.
+              Adapters stay in Java; capability examples execute the business flow and assert each native boundary.
+            </p>
+            <pre className="overflow-x-auto rounded-lg bg-clay-900 p-4 text-sm text-white">
+              <code>{`SAVE RECORD account USING store GIVING saved-account
+REQUIRE SCOPE "orders:read" USING principal
+CHECK CORS request USING policy GIVING decision
+CHECK HEALTH USING registry GIVING report
+WRITE AUDIT event USING sink
+
+WITH CIRCUIT BREAKER "orders.payment" USING resilience POLICY breaker-policy:
+  CALL charge-payment
+END-CIRCUIT`}</code>
+            </pre>
+          </div>
           <div className="mt-10 rounded-xl border border-clay-200 bg-clay-50 p-6">
             <h2 className="text-xl font-semibold text-clay-900 mb-2">See them working together</h2>
             <p className="text-clay-600 mb-4">

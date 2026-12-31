@@ -1,6 +1,6 @@
 {
   "index.html": {
-    "file": "assets/app-wlUQpuVg.js",
+    "file": "assets/app-DzJ-2Aac.js",
     "name": "app",
     "src": "index.html",
     "isEntry": true,
@@ -8,11 +8,11 @@
       "node_modules/react-dom/client.js"
     ],
     "css": [
-      "assets/app-TPgXxbcw.css"
+      "assets/app-B5uCCe24.css"
     ]
   },
   "node_modules/react-dom/client.js": {
-    "file": "assets/client-DN7sAPVU.js",
+    "file": "assets/client-oUbbsgGc.js",
     "name": "client",
     "src": "node_modules/react-dom/client.js",
     "isDynamicEntry": true,
