@@ -16,41 +16,31 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'post-quantum-cryptography-kobol',
-    title: 'Post-Quantum Cryptography in Kobol: Prepare Now, Migrate Without Guesswork',
+    title: 'Kobol Crypto 0.1.7: Post-Quantum Security, Explicit in Code',
     description:
-      'Why harvest-now, decrypt-later risk matters, what NIST standardized, and how Kobol 0.1.7 exposes explicit hybrid, PQC-only, and signing terms.',
+      'Kobol 0.1.7 ships hybrid ML-KEM, PQC-only protection, and dual signatures with explicit Kobol terms.',
     summary:
-      'A practical migration path for teams that need quantum-resistant data protection without hiding policy or vendor choices.',
+      'What shipped in Kobol Crypto 0.1.7, why PQC matters, and what the developer writes.',
     datePublished: '2026-12-30',
     sections: [
       {
         paragraphs: [
-          'Post-quantum cryptography (PQC) is not a promise that quantum computers are available today. It is a response to a concrete migration risk: encrypted data can be recorded now and decrypted later by a future cryptographically relevant quantum computer.',
-          'That threat matters when confidentiality must last for years. Customer records, health data, contracts, source artifacts, and regulated archives can outlive the public-key algorithms protecting them today.',
+          'Public-key systems protect today’s data only while their underlying math remains hard. A future quantum computer could break widely used key establishment and signature schemes.',
+          'For long-lived confidential data, attackers can store ciphertext now and attempt decryption later. That is the concrete reason post-quantum cryptography matters before quantum hardware is practical.',
         ],
       },
       {
-        heading: 'The standards moved from experiment to implementation',
+        heading: 'The standards are real',
         paragraphs: [
-          'In August 2024, NIST approved FIPS 203 for ML-KEM key encapsulation, FIPS 204 for ML-DSA digital signatures, and FIPS 205 for SLH-DSA signatures. These standards provide concrete algorithms that implementers can select instead of waiting for a hypothetical future suite.',
-          'NIST also published SP 800-227 in September 2025 to define KEM properties and secure-use recommendations. In March 2025, NIST selected HQC as another KEM for future standardization, but ML-KEM remains the finalized KEM standard available to implement today.',
-          'For transport migration, RFC 10024 standardized TLS 1.3 hybrid groups that combine ML-KEM with classical ECDHE. Hybrid design keeps a classical security component while the PQC ecosystem matures.',
+          'NIST finalized FIPS 203 ML-KEM, FIPS 204 ML-DSA, and FIPS 205 SLH-DSA in August 2024. NIST SP 800-227 then documented secure KEM use in September 2025.',
+          'NIST selected HQC as an additional KEM for future standardization in 2025. For transport, RFC 10024 standardized ML-KEM-based hybrid groups for TLS 1.3.',
         ],
       },
       {
-        heading: 'Start with inventory, not a global algorithm swap',
+        heading: 'What Kobol Crypto 0.1.7 ships',
         paragraphs: [
-          'CISA guidance starts with cryptographic discovery and inventory. Teams must identify key establishment, encrypted connections, signatures, data-at-rest protection, software dependencies, and long-lived secrets before changing algorithms.',
-          'A useful inventory records what data is protected, how long confidentiality matters, where keys live, which protocol terminates encryption, and which application or vendor owns each decision. A repository-wide string replacement is not a migration.',
-          'The Kobol position follows that boundary: business code names its mechanism, policy, key, and purpose. Adapter code owns provider and custody details. No hidden fallback decides the protection level.',
-        ],
-      },
-      {
-        heading: 'Hybrid protection is a transition strategy',
-        paragraphs: [
-          'Hybrid is useful when a system must retain a well-tested classical component while adding quantum-resistant key establishment. Kobol Crypto combines ML-KEM-768 and X25519, derives content protection through HKDF, and uses AES-256-GCM for authenticated data encryption.',
-          'Hybrid is not magic compatibility. It increases key sizes, envelope sizes, dependency review, and lifecycle work. Use it where the data lifetime and migration risk justify those costs.',
-          'Kobol also exposes a PQC-only ML-KEM-768 path for deployments whose policy requires no classical key-establishment component. The policy is explicit, so an application cannot silently move between hybrid and PQC-only.',
+          'The 0.1.7 module provides CLASSICAL AES-256-GCM, HYBRID-PQC ML-KEM-768 plus X25519, and PQC-ONLY ML-KEM-768. It supports text, bytes, streams, files, sensitive records, named-key rotation, and encrypted local key stores.',
+          'Kobol code names mechanism, policy, key, and purpose. It never receives raw private-key bytes from the crypto store, and it never falls back silently.',
         ],
         code: `RETURN ENCRYPT customer-id
   USING KEY "orders-customer-key"
@@ -65,10 +55,9 @@ RETURN DECRYPT envelope
   PURPOSE "orders:customer-id"`,
       },
       {
-        heading: 'PQC signing protects a different risk',
+        heading: 'Signing is included',
         paragraphs: [
-          'Key establishment protects future confidentiality. Signatures protect integrity, origin, and verification over time. Those are different threats and should not share one loose policy label.',
-          'Kobol signing uses ECDSA P-256 plus ML-DSA-65. Both signatures must verify. This is a Kobol envelope for application documents, not an X.509 composite-certificate format or a claim of universal signature interoperability.',
+          'Kobol signing creates ECDSA P-256 plus ML-DSA-65 signatures. Verification requires both. This is an application document envelope, not an X.509 composite-certificate claim.',
         ],
         code: `LET signature = SIGN DOCUMENT content
   USING KEY "release-signing-key"
@@ -80,30 +69,18 @@ LET valid = VERIFY DOCUMENT content
   PURPOSE "release:manifest"`,
       },
       {
-        heading: 'A safe adoption sequence',
+        heading: 'Who owns the keys?',
         paragraphs: [
-          '1. Inventory quantum-vulnerable key exchange, certificates, signatures, encrypted files, and long-lived archives.',
-          '2. Assign retention and migration priority. Long-lived confidential data moves ahead of short-lived data.',
-          '3. Add crypto agility and test vectors before changing production data.',
-          '4. Pilot hybrid protection where PQC readiness matters; keep the policy explicit.',
-          '5. Exercise rotation, backup, recovery, and old-envelope reads before production rollout.',
-          '6. Add signing only where verified document origin is required.',
-          'Do not claim FIPS validation merely because an algorithm name appears in code. Validate the actual provider, module, build, and deployment profile. Keep cloud, HSM, and vault credentials outside the Kobol repository and behind adapter contracts.',
+          'The asymmetric algorithms still use public and private keys. Ordinary Kobol code does not carry raw key bytes. It supplies a stable key name.',
+          'Protection uses the current public-key bundle and records its version. Opening uses the matching private-key bundle. Rotation keeps old private versions so older envelopes still open.',
+          'Signing uses the private signing key; verification uses the public key. The configured store owns custody.',
         ],
       },
       {
-        heading: 'Do developers manage public and private keys?',
+        heading: 'Hard boundaries',
         paragraphs: [
-          'Encryption and key establishment still use asymmetric key pairs, but ordinary Kobol application code does not handle their raw bytes. A developer supplies a stable key name such as orders-customer-key. The configured HybridKeyStore owns the public and private key versions.',
-          'Protection uses the current public key bundle and records the key version in the envelope. Opening uses the matching private key bundle from the store. Rotation creates the next version while preserving older private keys so existing envelopes still open.',
-          'Signing has the same boundary: signing uses the private signing key, verification uses the public signing key, and Kobol code supplies the key name, content, and authenticated purpose.',
-        ],
-      },
-      {
-        heading: 'What Kobol Crypto does today',
-        paragraphs: [
-          'Kobol Crypto 0.1.7 provides Java 8 provider-neutral contracts plus a Bouncy Castle adapter. It supports AES-256-GCM classical protection, ML-KEM-768 with X25519 hybrid protection, ML-KEM-768 PQC-only protection, ECDSA plus ML-DSA hybrid signing, named key rotation, encrypted local key stores, and fail-closed TLS/FIPS capability guards.',
-          'It is application-level envelope encryption. It is not a TLS implementation, certificate authority, password hasher, or automatic cloud key-management service.',
+          'This is application-level envelope encryption. It is not a TLS implementation, certificate authority, password hasher, or cloud key-management service.',
+          'The TLS guard checks explicit hybrid groups. The FIPS guard rejects unverified provider claims. A future runtime adapter must prove its actual profile.',
           'Source: https://github.com/kobol-lang/kobol-crypto',
           'Reference example: https://github.com/kobol-lang/kobol-capability-examples',
         ],
@@ -114,8 +91,6 @@ LET valid = VERIFY DOCUMENT content
           'NIST, approved FIPS 203, 204, and 205: https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips',
           'NIST SP 800-227, Recommendations for Key-Encapsulation Mechanisms: https://csrc.nist.gov/pubs/sp/800/227/final',
           'NIST HQC fourth-round selection: https://csrc.nist.gov/News/2025/hqc-announced-as-a-4th-round-selection',
-          'CISA automated PQC discovery and inventory strategy: https://www.cisa.gov/resources-tools/resources/strategy-migrating-automated-post-quantum-cryptography-discovery-and-inventory-tools',
-          'OMB M-23-02, including harvest-now/decrypt-later risk and the 2035 federal mitigation goal: https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf',
           'IETF RFC 10024, hybrid ML-KEM and ECDHE groups for TLS 1.3: https://www.rfc-editor.org/rfc/rfc10024',
         ],
       },
