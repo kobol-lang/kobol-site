@@ -38,16 +38,6 @@ export default function Capabilities() {
             ))}
           </div>
           <div className="mt-10 rounded-xl border border-clay-200 bg-white p-6">
-            <h2 className="text-xl font-semibold text-clay-900 mb-2">Post-quantum cryptography</h2>
-            <p className="text-clay-600 mb-4">
-              Use explicit hybrid, PQC-only, classical, and signing policies for long-lived data and documents.
-              Key names and authenticated purpose stay visible in Kobol; provider and custody details remain adapters.
-            </p>
-            <a className="font-medium text-clay-700 underline" href="/blog/post-quantum-cryptography-kobol">
-              Read the Kobol Crypto PQC guide
-            </a>
-          </div>
-          <div className="mt-10 rounded-xl border border-clay-200 bg-white p-6">
             <h2 className="text-xl font-semibold text-clay-900 mb-2">Native Kobol, explicit behavior</h2>
             <p className="text-clay-600 mb-4">
               Use Kobol terms for record storage, scopes, CORS, health, audit, bulkheads, and circuit breakers.
