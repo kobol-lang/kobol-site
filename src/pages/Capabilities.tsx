@@ -26,41 +26,15 @@ export default function Capabilities() {
             Production modules remain independent and publish stable artifacts. Choose only the capabilities your application needs.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {capabilities.map(([name, description, url], index) => (
-              index === 0 ? (
-                <div
-                  key={name}
-                  className="sm:col-span-2 lg:col-span-3 rounded-2xl border-2 border-clay-700 bg-clay-900 p-7 text-white"
-                >
-                  <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-clay-100">
-                      KOBOL CRYPTO 0.1.7
-                    </span>
-                    <span className="rounded-full bg-emerald-300 px-3 py-1 text-xs font-bold text-emerald-950">
-                      PQC
-                    </span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold mb-3">{name}</h2>
-                  <p className="max-w-3xl text-clay-100 leading-relaxed">{description}</p>
-                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-                    <a className="font-semibold text-white underline underline-offset-4" href="/blog/post-quantum-cryptography-kobol">
-                      Read what Kobol Crypto ships
-                    </a>
-                    <a className="font-semibold text-clay-100 underline underline-offset-4" href={url}>
-                      View repository
-                    </a>
-                  </div>
-                </div>
-              ) : (
-                <a
-                  key={name}
-                  href={url}
-                  className="rounded-xl border border-clay-200 bg-warm-panel p-6 hover:border-clay-400 transition-colors"
-                >
-                  <h2 className="text-xl font-semibold text-clay-900 mb-2">{name}</h2>
-                  <p className="text-sm leading-relaxed text-clay-600">{description}</p>
-                </a>
-              )
+            {capabilities.map(([name, description, url]) => (
+              <a
+                key={name}
+                href={url}
+                className="rounded-xl border border-clay-200 bg-warm-panel p-6 hover:border-clay-400 transition-colors"
+              >
+                <h2 className="text-xl font-semibold text-clay-900 mb-2">{name}</h2>
+                <p className="text-sm leading-relaxed text-clay-600">{description}</p>
+              </a>
             ))}
           </div>
           <div className="mt-10 rounded-xl border border-clay-200 bg-white p-6">
