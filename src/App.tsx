@@ -426,7 +426,7 @@ function CapabilityPreviewSection() {
           Keep business behavior in Kobol while each capability owns its vendor adapters.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          {['Flow', 'Data', 'Observe', 'Rules', 'API', 'Resilience', 'Crypto'].map((name) => (
+          {['PQC / Crypto', 'Flow', 'Data', 'Observe', 'Rules', 'API', 'Resilience'].map((name) => (
             <div key={name} className="rounded-xl border border-clay-200 bg-warm-panel p-5 font-semibold text-clay-800">
               {name}
             </div>
