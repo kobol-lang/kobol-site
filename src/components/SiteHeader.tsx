@@ -14,7 +14,7 @@ export function SiteHeader() {
       if (target) {
         requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }))
       }
-    } else if (pathname === '/') {
+    } else {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }, [hash, pathname])
