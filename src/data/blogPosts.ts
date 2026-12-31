@@ -82,8 +82,21 @@ LET valid = VERIFY DOCUMENT content
       {
         heading: 'A safe adoption sequence',
         paragraphs: [
-          '1. Inventory quantum-vulnerable key exchange, certificates, signatures, encrypted files, and long-lived archives. 2. Assign retention and migration priority. 3. Add crypto agility and test vectors before changing production data. 4. Pilot hybrid protection where PQC readiness matters. 5. Exercise rotation, backup, recovery, and old-envelope reads. 6. Add signing only where verified document origin is required.',
+          '1. Inventory quantum-vulnerable key exchange, certificates, signatures, encrypted files, and long-lived archives.',
+          '2. Assign retention and migration priority. Long-lived confidential data moves ahead of short-lived data.',
+          '3. Add crypto agility and test vectors before changing production data.',
+          '4. Pilot hybrid protection where PQC readiness matters; keep the policy explicit.',
+          '5. Exercise rotation, backup, recovery, and old-envelope reads before production rollout.',
+          '6. Add signing only where verified document origin is required.',
           'Do not claim FIPS validation merely because an algorithm name appears in code. Validate the actual provider, module, build, and deployment profile. Keep cloud, HSM, and vault credentials outside the Kobol repository and behind adapter contracts.',
+        ],
+      },
+      {
+        heading: 'Do developers manage public and private keys?',
+        paragraphs: [
+          'Encryption and key establishment still use asymmetric key pairs, but ordinary Kobol application code does not handle their raw bytes. A developer supplies a stable key name such as orders-customer-key. The configured HybridKeyStore owns the public and private key versions.',
+          'Protection uses the current public key bundle and records the key version in the envelope. Opening uses the matching private key bundle from the store. Rotation creates the next version while preserving older private keys so existing envelopes still open.',
+          'Signing has the same boundary: signing uses the private signing key, verification uses the public signing key, and Kobol code supplies the key name, content, and authenticated purpose.',
         ],
       },
       {
