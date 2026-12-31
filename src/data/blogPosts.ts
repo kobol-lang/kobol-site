@@ -15,10 +15,104 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'post-quantum-cryptography-kobol',
+    title: 'Post-Quantum Cryptography in Kobol: Prepare Now, Migrate Without Guesswork',
+    description:
+      'Why harvest-now, decrypt-later risk matters, what NIST standardized, and how Kobol 0.1.7 exposes explicit hybrid, PQC-only, and signing terms.',
+    summary:
+      'A practical migration path for teams that need quantum-resistant data protection without hiding policy or vendor choices.',
+    datePublished: '2026-12-30',
+    sections: [
+      {
+        paragraphs: [
+          'Post-quantum cryptography (PQC) is not a promise that quantum computers are available today. It is a response to a concrete migration risk: encrypted data can be recorded now and decrypted later by a future cryptographically relevant quantum computer.',
+          'That threat matters when confidentiality must last for years. Customer records, health data, contracts, source artifacts, and regulated archives can outlive the public-key algorithms protecting them today.',
+        ],
+      },
+      {
+        heading: 'The standards moved from experiment to implementation',
+        paragraphs: [
+          'In August 2024, NIST approved FIPS 203 for ML-KEM key encapsulation, FIPS 204 for ML-DSA digital signatures, and FIPS 205 for SLH-DSA signatures. These standards provide concrete algorithms that implementers can select instead of waiting for a hypothetical future suite.',
+          'NIST also published SP 800-227 in September 2025 to define KEM properties and secure-use recommendations. In March 2025, NIST selected HQC as another KEM for future standardization, but ML-KEM remains the finalized KEM standard available to implement today.',
+          'For transport migration, RFC 10024 standardized TLS 1.3 hybrid groups that combine ML-KEM with classical ECDHE. Hybrid design keeps a classical security component while the PQC ecosystem matures.',
+        ],
+      },
+      {
+        heading: 'Start with inventory, not a global algorithm swap',
+        paragraphs: [
+          'CISA guidance starts with cryptographic discovery and inventory. Teams must identify key establishment, encrypted connections, signatures, data-at-rest protection, software dependencies, and long-lived secrets before changing algorithms.',
+          'A useful inventory records what data is protected, how long confidentiality matters, where keys live, which protocol terminates encryption, and which application or vendor owns each decision. A repository-wide string replacement is not a migration.',
+          'The Kobol position follows that boundary: business code names its mechanism, policy, key, and purpose. Adapter code owns provider and custody details. No hidden fallback decides the protection level.',
+        ],
+      },
+      {
+        heading: 'Hybrid protection is a transition strategy',
+        paragraphs: [
+          'Hybrid is useful when a system must retain a well-tested classical component while adding quantum-resistant key establishment. Kobol Crypto combines ML-KEM-768 and X25519, derives content protection through HKDF, and uses AES-256-GCM for authenticated data encryption.',
+          'Hybrid is not magic compatibility. It increases key sizes, envelope sizes, dependency review, and lifecycle work. Use it where the data lifetime and migration risk justify those costs.',
+          'Kobol also exposes a PQC-only ML-KEM-768 path for deployments whose policy requires no classical key-establishment component. The policy is explicit, so an application cannot silently move between hybrid and PQC-only.',
+        ],
+        code: `RETURN ENCRYPT customer-id
+  USING KEY "orders-customer-key"
+  MECHANISM HYBRID-PQC
+  POLICY REQUIRE-HYBRID
+  PURPOSE "orders:customer-id"
+
+RETURN DECRYPT envelope
+  USING KEY "orders-customer-key"
+  MECHANISM HYBRID-PQC
+  POLICY REQUIRE-HYBRID
+  PURPOSE "orders:customer-id"`,
+      },
+      {
+        heading: 'PQC signing protects a different risk',
+        paragraphs: [
+          'Key establishment protects future confidentiality. Signatures protect integrity, origin, and verification over time. Those are different threats and should not share one loose policy label.',
+          'Kobol signing uses ECDSA P-256 plus ML-DSA-65. Both signatures must verify. This is a Kobol envelope for application documents, not an X.509 composite-certificate format or a claim of universal signature interoperability.',
+        ],
+        code: `LET signature = SIGN DOCUMENT content
+  USING KEY "release-signing-key"
+  PURPOSE "release:manifest"
+
+LET valid = VERIFY DOCUMENT content
+  SIGNATURE signature
+  USING KEY "release-signing-key"
+  PURPOSE "release:manifest"`,
+      },
+      {
+        heading: 'A safe adoption sequence',
+        paragraphs: [
+          '1. Inventory quantum-vulnerable key exchange, certificates, signatures, encrypted files, and long-lived archives. 2. Assign retention and migration priority. 3. Add crypto agility and test vectors before changing production data. 4. Pilot hybrid protection where PQC readiness matters. 5. Exercise rotation, backup, recovery, and old-envelope reads. 6. Add signing only where verified document origin is required.',
+          'Do not claim FIPS validation merely because an algorithm name appears in code. Validate the actual provider, module, build, and deployment profile. Keep cloud, HSM, and vault credentials outside the Kobol repository and behind adapter contracts.',
+        ],
+      },
+      {
+        heading: 'What Kobol Crypto does today',
+        paragraphs: [
+          'Kobol Crypto 0.1.7 provides Java 8 provider-neutral contracts plus a Bouncy Castle adapter. It supports AES-256-GCM classical protection, ML-KEM-768 with X25519 hybrid protection, ML-KEM-768 PQC-only protection, ECDSA plus ML-DSA hybrid signing, named key rotation, encrypted local key stores, and fail-closed TLS/FIPS capability guards.',
+          'It is application-level envelope encryption. It is not a TLS implementation, certificate authority, password hasher, or automatic cloud key-management service.',
+          'Source: https://github.com/kobol-lang/kobol-crypto',
+          'Reference example: https://github.com/kobol-lang/kobol-capability-examples',
+        ],
+      },
+      {
+        heading: 'Primary references',
+        paragraphs: [
+          'NIST, approved FIPS 203, 204, and 205: https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips',
+          'NIST SP 800-227, Recommendations for Key-Encapsulation Mechanisms: https://csrc.nist.gov/pubs/sp/800/227/final',
+          'NIST HQC fourth-round selection: https://csrc.nist.gov/News/2025/hqc-announced-as-a-4th-round-selection',
+          'CISA automated PQC discovery and inventory strategy: https://www.cisa.gov/resources-tools/resources/strategy-migrating-automated-post-quantum-cryptography-discovery-and-inventory-tools',
+          'OMB M-23-02, including harvest-now/decrypt-later risk and the 2035 federal mitigation goal: https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf',
+          'IETF RFC 10024, hybrid ML-KEM and ECDHE groups for TLS 1.3: https://www.rfc-editor.org/rfc/rfc10024',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'kobol-capabilities',
     title: 'The Kobol Capability Model: Small Modules for Real Business Work',
     description:
-      'How Kobol Flow, Data, Observe, Rules, API, and Resilience keep business behavior readable while each module owns its adapter boundary.',
+      'How Kobol Flow, Data, Observe, Rules, API, Resilience, and Crypto keep business behavior readable while each module owns its adapter boundary.',
     summary: 'Choose the capabilities an application needs without growing one monolithic runtime.',
     datePublished: '2026-12-21',
     sections: [
@@ -29,9 +123,9 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        heading: 'Six modules, explicit boundaries',
+        heading: 'Seven modules, explicit boundaries',
         paragraphs: [
-          'Flow owns state machines, jobs, batch, and durable workflows. Data owns database and messaging boundaries. Observe owns tracing and metrics. Rules owns policy evaluation. API owns security and OpenAPI. Resilience owns timeout, retry, circuit-breaker, and bulkhead behavior.',
+          'Flow owns state machines, jobs, batch, and durable workflows. Data owns database and messaging boundaries. Observe owns tracing and metrics. Rules owns policy evaluation. API owns security and OpenAPI. Resilience owns timeout, retry, circuit-breaker, and bulkhead behavior. Crypto owns classical, hybrid, post-quantum, signing, and key-lifecycle boundaries.',
           'Kobol procedures express the business action. Java adapters remain available for vendor setup, infrastructure lifecycle, and framework details that do not belong in business prose.',
         ],
       },
@@ -59,6 +153,7 @@ END-TRANSACTION`,
           'Flow guide: https://kobol-lang.org/blog/kobol-flow-business-workflows',
           'Data guide: https://kobol-lang.org/blog/kobol-data-transactions-and-messaging',
           'Capability page: https://kobol-lang.org/capabilities',
+          'Post-quantum guide: https://kobol-lang.org/blog/post-quantum-cryptography-kobol',
           'Source example: https://github.com/kobol-lang/kobol-capability-examples',
         ],
       },

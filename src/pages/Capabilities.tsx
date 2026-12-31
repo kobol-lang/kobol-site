@@ -8,6 +8,7 @@ const capabilities = [
   ['Rules', 'Policy evaluation and Drools', 'https://github.com/kobol-lang/kobol-rules'],
   ['API', 'Token security, CORS, and OpenAPI', 'https://github.com/kobol-lang/kobol-api'],
   ['Resilience', 'Timeout, retry, circuit breaker, and bulkhead', 'https://github.com/kobol-lang/kobol-resilience'],
+  ['Crypto', 'AES-GCM, ML-KEM hybrid/PQC protection, signing, rotation, and custody', 'https://github.com/kobol-lang/kobol-crypto'],
 ]
 
 export default function Capabilities() {
@@ -15,7 +16,7 @@ export default function Capabilities() {
     <SiteShell>
       <Seo
         title="Kobol Enterprise Capabilities"
-        description="Published Kobol modules for flow, data, messaging, rules, APIs, resilience, and observability."
+        description="Published Kobol modules for flow, data, messaging, rules, APIs, resilience, observability, and post-quantum cryptography."
         path="/capabilities"
       />
       <section className="py-24 px-4">
@@ -35,6 +36,16 @@ export default function Capabilities() {
                 <p className="text-sm leading-relaxed text-clay-600">{description}</p>
               </a>
             ))}
+          </div>
+          <div className="mt-10 rounded-xl border border-clay-200 bg-white p-6">
+            <h2 className="text-xl font-semibold text-clay-900 mb-2">Post-quantum cryptography</h2>
+            <p className="text-clay-600 mb-4">
+              Use explicit hybrid, PQC-only, classical, and signing policies for long-lived data and documents.
+              Key names and authenticated purpose stay visible in Kobol; provider and custody details remain adapters.
+            </p>
+            <a className="font-medium text-clay-700 underline" href="/blog/post-quantum-cryptography-kobol">
+              Read the PQC migration guide
+            </a>
           </div>
           <div className="mt-10 rounded-xl border border-clay-200 bg-white p-6">
             <h2 className="text-xl font-semibold text-clay-900 mb-2">Native Kobol, explicit behavior</h2>
